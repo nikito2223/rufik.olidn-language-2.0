@@ -1,0 +1,50 @@
+
+{
+    "name": "olidn-language-support",
+    "displayName": "Olidn Language Support",
+    "description": "Olidn language syntax highlighting, editor support, and code snippets",
+    "version": "0.2.0",
+    "publisher": "Rufik",
+    "icon": "images/olidnIcon.png",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "olidn",
+                "aliases": [
+                    "Olidn",
+                    "olidn"
+                ],
+                "extensions": [
+                    ".old",
+                    ".olm"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "configurationDefaults": {
+            "[olidn]": {
+                "editor.insertSpaces": true,
+                "editor.tabSize": 4
+            }
+        },
+        "snippets": [
+            {
+                "language": "olidn",
+                "path": "./snippets/olidn.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "olidn",
+                "scopeName": "source.olidn",
+                "path": "./syntaxes/olidn.tmLanguage.json"
+            }
+        ]
+    }
+}

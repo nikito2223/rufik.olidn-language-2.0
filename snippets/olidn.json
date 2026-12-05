@@ -1,0 +1,117 @@
+{
+    "OldApplication entry point": {
+        "prefix": "mainold",
+        "body": [
+            "import System.Main;",
+            "import System.Display;",
+            "",
+            "class Main import OldApplication {",
+            "    public int: Main() {",
+            "        print(\"${1:Hello, Olidn!}\");",
+            "        return 0;",
+            "    }",
+            "}"
+        ],
+        "description": "Create an Olidn OldApplication entry point"
+    },
+    "Class": {
+        "prefix": "classold",
+        "body": [
+            "class ${1:Name} {",
+            "    public ${2:int}: ${3:Value};",
+            "",
+            "    public ${4:int}: ${5:GetValue}() {",
+            "        return ${3:Value};",
+            "    }",
+            "}"
+        ],
+        "description": "Create a class with a field and method"
+    },
+    "Import Display and print": {
+        "prefix": "displayold",
+        "body": [
+            "import System.Display;",
+            "",
+            "print(${1:\"message\"});"
+        ],
+        "description": "Import System.Display and call print directly"
+    },
+    "Qualified System print": {
+        "prefix": "systemprint",
+        "body": [
+            "System.display.print(${1:\"message\"});"
+        ],
+        "description": "Call print through the System.display compatibility object"
+    },
+    "Function": {
+        "prefix": "funcold",
+        "body": [
+            "public ${1:int}: ${2:FunctionName}(${3}) {",
+            "    ${4:return 0;}",
+            "}"
+        ],
+        "description": "Create a public Olidn function"
+    },
+    "If / else": {
+        "prefix": "ifelseold",
+        "body": [
+            "if ${1:condition} {",
+            "    ${2:// body}",
+            "} else {",
+            "    ${3:// fallback}",
+            "}"
+        ],
+        "description": "Create an if / else block"
+    },
+    "For loop": {
+        "prefix": "forold",
+        "body": [
+            "for: (int: ${1:i} = 0; ${1:i} < ${2:count}; ${1:i}++) {",
+            "    ${3:// body}",
+            "}"
+        ],
+        "description": "Create an indexed for loop"
+    },
+    "For-in loop": {
+        "prefix": "forinold",
+        "body": [
+            "for (${1:int}: ${2:item} in ${3:items}) {",
+            "    ${4:// body}",
+            "}"
+        ],
+        "description": "Iterate over an array or list"
+    },
+    "Array declaration": {
+        "prefix": "arrayold",
+        "body": [
+            "${1:int}[]: ${2:values} = [${3:1, 2, 3}];"
+        ],
+        "description": "Declare and initialize a typed Olidn array"
+    },
+    "Generic List": {
+        "prefix": "listold",
+        "body": [
+            "List<${1:int}> ${2:items} = new List<${1:int}>();",
+            "${2:items}.Add(${3:1});"
+        ],
+        "description": "Create a generic List<T> and add an item"
+    },
+    "Find with lambda": {
+        "prefix": "findold",
+        "body": [
+            "${1:items}.Find(${2:item} => ${2:item} > ${3:0});"
+        ],
+        "description": "Find a matching item with an expression lambda"
+    },
+    "Enum": {
+        "prefix": "enumold",
+        "body": [
+            "enum ${1:State} {",
+            "    ${2:Ready},",
+            "    ${3:Running},",
+            "    ${4:Stopped}",
+            "}"
+        ],
+        "description": "Declare an enum"
+    }
+}

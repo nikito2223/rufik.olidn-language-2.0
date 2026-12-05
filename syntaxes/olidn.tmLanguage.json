@@ -1,0 +1,225 @@
+{
+    "scopeName": "source.olidn",
+    "name": "Olidn",
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#characters" },
+        { "include": "#annotations" },
+        { "include": "#imports" },
+        { "include": "#system" },
+        { "include": "#declarations" },
+        { "include": "#keywords" },
+        { "include": "#generic-types" },
+        { "include": "#types" },
+        { "include": "#constants" },
+        { "include": "#numbers" },
+        { "include": "#function-calls" },
+        { "include": "#members" },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.double-slash.olidn",
+                    "match": "//.*$"
+                },
+                {
+                    "name": "comment.block.olidn",
+                    "begin": "/\\*",
+                    "end": "\\*/"
+                }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.double.olidn",
+            "begin": "\"",
+            "end": "\""
+        },
+        "characters": {
+            "name": "string.quoted.single.olidn",
+            "begin": "'",
+            "end": "'"
+        },
+        "annotations": {
+            "name": "storage.modifier.annotation.olidn",
+            "match": "@[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        "imports": {
+            "begin": "\\bimport\\b",
+            "beginCaptures": {
+                "0": { "name": "keyword.control.import.olidn" }
+            },
+            "end": ";",
+            "endCaptures": {
+                "0": { "name": "punctuation.terminator.statement.olidn" }
+            },
+            "name": "meta.import.olidn",
+            "patterns": [
+                {
+                    "match": "[\\p{L}_][\\p{L}\\p{N}_]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_]*)*",
+                    "name": "entity.name.namespace.olidn"
+                }
+            ]
+        },
+        "system": {
+            "name": "support.module.system.olidn",
+            "match": "\\bSystem\\b"
+        },
+        "declarations": {
+            "patterns": [
+                {
+                    "match": "\\b(class)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.class.olidn" },
+                        "2": { "name": "entity.name.type.class.olidn" }
+                    }
+                },
+                {
+                    "match": "\\b(enum)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+                    "captures": {
+                        "1": { "name": "keyword.declaration.enum.olidn" },
+                        "2": { "name": "entity.name.type.enum.olidn" }
+                    }
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.olidn",
+                    "match": "\\b(if|else|while|for|switch|case|default|break|continue|return)\\b"
+                },
+                {
+                    "name": "keyword.declaration.olidn",
+                    "match": "\\b(import|class|extend|func|enum)\\b"
+                },
+                {
+                    "name": "storage.modifier.olidn",
+                    "match": "\\b(public|private|static)\\b"
+                },
+                {
+                    "name": "keyword.other.olidn",
+                    "match": "\\b(new|interface|in|reload)\\b"
+                }
+            ]
+        },
+        "generic-types": {
+            "patterns": [
+                {
+                    "match": "\\bList(?=\\s*<)",
+                    "name": "support.type.generic.olidn"
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "match": "\\b(float|radical)(\\+\\+|--)(?![\\p{L}\\p{N}_])",
+                    "captures": {
+                        "1": { "name": "storage.type.olidn" },
+                        "2": { "name": "storage.modifier.numeric.olidn" }
+                    }
+                },
+                {
+                    "name": "storage.type.olidn",
+                    "match": "\\b(int|float|double|bool|byte|string|char|radical|enum)\\b"
+                },
+                {
+                    "name": "entity.name.type.olidn",
+                    "match": "(?<![\\p{L}\\p{N}_])(?:[A-Z]|[А-ЯЁ])[\\p{L}\\p{N}_]*"
+                }
+            ]
+        },
+        "constants": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.olidn",
+                    "match": "\\b(True|False)\\b"
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.float.olidn",
+                    "match": "\\b(?:[0-9]+\\.[0-9]+|[0-9]+)f\\b"
+                },
+                {
+                    "name": "constant.numeric.double.olidn",
+                    "match": "\\b[0-9]+\\.[0-9]+\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.olidn",
+                    "match": "\\b[0-9]+\\b"
+                }
+            ]
+        },
+        "function-calls": {
+            "name": "entity.name.function.olidn",
+            "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()"
+        },
+        "members": {
+            "name": "variable.other.member.olidn",
+            "match": "(?<=\\.)[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.arrow.olidn",
+                    "match": "=>"
+                },
+                {
+                    "name": "keyword.operator.comparison.olidn",
+                    "match": "==|!=|>=|<=|>|<"
+                },
+                {
+                    "name": "keyword.operator.assignment.olidn",
+                    "match": "\\+=|-=|\\*=|/=|="
+                },
+                {
+                    "name": "keyword.operator.arithmetic.olidn",
+                    "match": "\\+\\+|--|\\+|-|\\*|/|%"
+                },
+                {
+                    "name": "keyword.operator.logical.olidn",
+                    "match": "&&|\\|\\||!"
+                }
+            ]
+        },
+        "punctuation": {
+            "patterns": [
+                {
+                    "name": "punctuation.section.block.begin.olidn",
+                    "match": "\\{"
+                },
+                {
+                    "name": "punctuation.section.block.end.olidn",
+                    "match": "\\}"
+                },
+                {
+                    "name": "punctuation.section.brackets.begin.olidn",
+                    "match": "\\[|\\("
+                },
+                {
+                    "name": "punctuation.section.brackets.end.olidn",
+                    "match": "\\]|\\)"
+                },
+                {
+                    "name": "punctuation.terminator.statement.olidn",
+                    "match": ";"
+                },
+                {
+                    "name": "punctuation.separator.olidn",
+                    "match": ",|:"
+                },
+                {
+                    "name": "punctuation.accessor.olidn",
+                    "match": "\\."
+                }
+            ]
+        }
+    }
+}
